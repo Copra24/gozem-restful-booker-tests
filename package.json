@@ -1,0 +1,19 @@
+{
+  "name": "gozem-restful-booker-tests",
+  "version": "1.0.0",
+  "description": "Automated API test suite for the restful-booker booking flow (Gozem QA Engineer technical assessment)",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:report": "playwright show-report",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.47.0",
+    "@types/node": "^20.14.0",
+    "allure-commandline": "^2.30.0",
+    "allure-playwright": "^3.0.0",
+    "typescript": "^5.5.4"
+  }
+}
