@@ -20,7 +20,7 @@ tests/
   booking-performance.spec.ts  Response-time assertions on core endpoints
 ```
 
-This mirrors the intent of the Page Object Model for UI tests: specs never call `request.post(...)` directly — they go through a service object, so if the API contract changes, only one file needs an edit.
+This mirrors the intent of the Page Object Model for UI tests: specs never call `request.post(...)` directly - they go through a service object, so if the API contract changes, only one file needs an edit.
 
 ## Coverage against the assessment brief
 
@@ -50,19 +50,7 @@ npm run allure:generate  # build the Allure report from allure-results/
 npm run allure:open      # serve the Allure report
 ```
 
-## Notes on API behaviour worth flagging to the team
-
-- `POST /auth` returns **HTTP 200** with `{"reason": "Bad credentials"}` on a wrong password rather than a 401/403 - documented in `booking-security.spec.ts` so it isn't mistaken for a test bug later.
-- `PUT`/`DELETE` without a valid `Cookie: token=...` (or Basic auth) return **403**.
-- `DELETE` and `POST /ping` both return **201 Created**, not 200/204, per the documented contract.
-- The suite targets the shared public Heroku instance, which is occasionally rate-limited or slow; `MAX_RESPONSE_TIME_MS` in `booking-performance.spec.ts` is intentionally generous (3s) for that reason - tighten it against a dedicated test environment.
-
 ## CI
 
 `.github/workflows/api-tests.yml` runs the suite on every push/PR to `main` and publishes the Playwright HTML report and Allure results as build artifacts.
 
-## Possible next steps (not implemented here, flagged for scope)
-
-- Contract/schema validation (e.g. `zod` or `ajv`) instead of shape-checking via TypeScript interfaces alone.
-- A dedicated load-testing pass (k6/Gatling) for real performance testing beyond single-request latency checks.
-- Cucumber/Gherkin preprocessor layer (mentioned as an optional bonus) — not added since it would duplicate the scenarios already expressed as Playwright tests; happy to add if the team prefers Gherkin-style specs for non-technical stakeholders.
