@@ -25,14 +25,23 @@ This mirrors the intent of the Page Object Model for UI tests: specs never call 
 ## Coverage against the assessment brief
 
 | Requirement | Where |
+
 #1 | Create a booking | `booking-crud.spec.ts`  |
+
 #2 | Get the booking created above | `booking-crud.spec.ts`  |
+
 #3 | Update booking (checkout date + additional needs) | `booking-crud.spec.ts` , re-verified in  |
+
 #5 | Delete a booking | `booking-crud.spec.ts`, re-verified in  |
+
 #6 | API security testing | `booking-security.spec.ts` - missing/invalid token rejections, bad credentials, unauthorized mutation attempts |
+
 #7 | Performance testing | `booking-performance.spec.ts` - response-time thresholds on ping/create/list |
+
 #8 | Reporting (Allure) | `allure-playwright` reporter wired into `playwright.config.ts`, published by CI |
+
 #9 | CI (bonus) | `.github/workflows/api-tests.yml` - runs the suite on every push/PR |
+
 #10| PATCH coverage (extra) | `booking-crud.spec.ts` #5 - partial update, verifies untouched fields are preserved |
 
 ## Setup
