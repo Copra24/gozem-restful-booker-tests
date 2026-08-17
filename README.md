@@ -1,4 +1,4 @@
-# Gozem QA Engineer Assessment — Exercise 2: restful-booker Automated Suite
+# Gozem QA Engineer Assessment - Exercise 2: restful-booker Automated Suite
 
 Automated API test suite for the [restful-booker](https://restful-booker.herokuapp.com/apidoc/index.html) booking flow, built with **Playwright (TypeScript)** using a Page Object Model pattern adapted for APIs (a "service object" per resource) and **Allure** reporting.
 
