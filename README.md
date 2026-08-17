@@ -29,11 +29,11 @@ This mirrors the intent of the Page Object Model for UI tests: specs never call 
 #2 | Get the booking created above | `booking-crud.spec.ts`  |
 #3 | Update booking (checkout date + additional needs) | `booking-crud.spec.ts` , re-verified in  |
 #5 | Delete a booking | `booking-crud.spec.ts`, re-verified in  |
-#6 | API security testing | `booking-security.spec.ts` — missing/invalid token rejections, bad credentials, unauthorized mutation attempts |
-#7 | Performance testing | `booking-performance.spec.ts` — response-time thresholds on ping/create/list |
+#6 | API security testing | `booking-security.spec.ts` - missing/invalid token rejections, bad credentials, unauthorized mutation attempts |
+#7 | Performance testing | `booking-performance.spec.ts` - response-time thresholds on ping/create/list |
 #8 | Reporting (Allure) | `allure-playwright` reporter wired into `playwright.config.ts`, published by CI |
-#9 | CI (bonus) | `.github/workflows/api-tests.yml` — runs the suite on every push/PR |
-#10| PATCH coverage (extra) | `booking-crud.spec.ts` #5 — partial update, verifies untouched fields are preserved |
+#9 | CI (bonus) | `.github/workflows/api-tests.yml` - runs the suite on every push/PR |
+#10| PATCH coverage (extra) | `booking-crud.spec.ts` #5 - partial update, verifies untouched fields are preserved |
 
 ## Setup
 
@@ -52,10 +52,10 @@ npm run allure:open      # serve the Allure report
 
 ## Notes on API behaviour worth flagging to the team
 
-- `POST /auth` returns **HTTP 200** with `{"reason": "Bad credentials"}` on a wrong password rather than a 401/403 — documented in `booking-security.spec.ts` so it isn't mistaken for a test bug later.
+- `POST /auth` returns **HTTP 200** with `{"reason": "Bad credentials"}` on a wrong password rather than a 401/403 - documented in `booking-security.spec.ts` so it isn't mistaken for a test bug later.
 - `PUT`/`DELETE` without a valid `Cookie: token=...` (or Basic auth) return **403**.
 - `DELETE` and `POST /ping` both return **201 Created**, not 200/204, per the documented contract.
-- The suite targets the shared public Heroku instance, which is occasionally rate-limited or slow; `MAX_RESPONSE_TIME_MS` in `booking-performance.spec.ts` is intentionally generous (3s) for that reason — tighten it against a dedicated test environment.
+- The suite targets the shared public Heroku instance, which is occasionally rate-limited or slow; `MAX_RESPONSE_TIME_MS` in `booking-performance.spec.ts` is intentionally generous (3s) for that reason - tighten it against a dedicated test environment.
 
 ## CI
 
